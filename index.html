@@ -967,7 +967,7 @@ function navAdm(){const isl=`<button class="${S.tab==='i'?'on':''}" onclick="S.t
 if(!(ST.p&&ST.p.role==='admin'))return isl;
 return isl+`<button class="${S.tab==='a'?'on':''}" onclick="S.tab='a';S.au=null;S.aul=0;render()">🛠️</button><button class="${S.tab==='v'?'on':''}" onclick="S.tab='v';AU.vio=null;S.adm2=0;render()">🚨</button>`}
 /* v25: islamic page (document + PDF content), nav order, profile from suggestions */
-function islDoc(){return `<div class="card c" style="background:linear-gradient(135deg,#f5c542,#b48cff);color:#2b1650"><b style="font-size:18px">أنت خطيب المستقبل</b><div dir="ltr" style="font-weight:700">You are the Khateeb of the future</div><button class="ic" onclick="speak('You are the Khateeb of the future')" aria-label="استمع">🔊</button></div>`}
+function islDoc(){return `<div class="card c" style="background:linear-gradient(135deg,#f5c542,#b48cff);color:#2b1650"><b style="font-size:18px">أنت سابقني المستقبل</b><div dir="ltr" style="font-weight:700">You are the Khateeb of the future</div><button class="ic" onclick="speak('You are the Khateeb of the future')" aria-label="استمع">🔊</button></div>`}
 function islV(){const c=S.ic||'prayer',cur=ISL_CATS.find(x=>x[0]===c)||ISL_CATS[0],B=(window.KH_CONTENT||{})['isl-'+cur[0]]||{w:[],s:[],sx:[]};
 const chips=ISL_CATS.map(x=>'<span class="chip'+(x[0]===cur[0]?' on':'')+'" onclick="S.ic=\''+x[0]+'\';S.icAll=0;render()">'+x[2]+' '+x[1]+'</span>').join('');
 const all=!!S.icAll,W=all?B.w:B.w.slice(0,40),SS=(B.s||[]).concat(B.sx||[]);
