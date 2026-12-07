@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><script>try{var t=localStorage.getItem("kh_theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><script>window.addEventListener("error",function(e){var d=document.getElementById("app");if(d&&!d.innerHTML)d.innerHTML='<pre style="direction:ltr;white-space:pre-wrap;padding:12px;color:#c00;font:13px monospace">'+String(e.message)+"\n"+String(e.filename||"").split("/").pop()+":"+e.lineno+"</pre>"});</script><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>خطيب - تعلّم الإنجليزية</title>
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#5b2a9e"><link rel="icon" href="icons/favicon.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="خطيب">
+<title>سابقني - تعلّم الإنجليزية</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#5b2a9e"><link rel="icon" href="icons/favicon.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="سابقني">
 <style>
 :root{--bg:#f4f6fb;--cd:#fff;--tx:#1b2333;--mu:#6b7488;--pr:#6b34c9;--ok:#1e9e5a;--no:#d6453d;--bd:#e0e5ef;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1420;--cd:#192032;--tx:#eaeef8;--mu:#97a1b8;--pr:#b48cff;--ok:#43c984;--no:#ff7a70;--bd:#2a3350;color-scheme:dark}}
@@ -328,7 +328,7 @@ function cloudSave(){if(!SB||!ST.id||!U)return;clearTimeout(ct);ct=setTimeout(()
 function cErr(e){const m=String(e.message||e);return /Invalid login/i.test(m)?'اسم المستخدم أو كلمة المرور غير صحيح':/already|duplicate/i.test(m)?'اسم المستخدم مستخدم بالفعل، جرّب اسمًا آخر':m}
 function small(f){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=c.height=256;const s=Math.min(i.width,i.height);c.getContext('2d').drawImage(i,(i.width-s)/2,(i.height-s)/2,s,s,0,0,256,256);c.toBlob(ok,'image/jpeg',.85)};i.onerror=no;i.src=URL.createObjectURL(f)})}
 function cfgWarn(){const r=!window.KH_CONFIG?'تعذّرت قراءة ملف config.js (غالبًا خطأ كتابي أو فاصلة ناقصة)':!window.supabase?'لم تُحمَّل مكتبة Supabase، تأكد من الإنترنت وحاول مجددًا':'رابط Supabase أو مفتاحه ناقص في config.js';return '<div class="card c" style="border-color:var(--no)"><b style="color:var(--no)">⚠️ التطبيق يعمل بوضع تجريبي على هذا الجهاز فقط</b><p class="mu">'+r+'</p></div>'}
-function cAuthV(){const r=S.reg;return '<img src="icons/icon-192.png" alt="خطيب" style="display:block;margin:16px auto 0;width:120px;height:120px;border-radius:28px"><p class="mu c">تعلّم الإنجليزية عبر المنافسات</p><div class="card"><input id="un" dir="ltr" placeholder="اسم المستخدم (أحرف إنجليزية وأرقام)" autocomplete="username" autocapitalize="off"><input id="pn" type="password" placeholder="كلمة المرور (6 أحرف على الأقل)" autocomplete="'+(r?'new-password':'current-password')+'">'+
+function cAuthV(){const r=S.reg;return '<img src="icons/icon-192.png" alt="سابقني" style="display:block;margin:16px auto 0;width:120px;height:120px;border-radius:28px"><p class="mu c">تعلّم الإنجليزية عبر المنافسات</p><div class="card"><input id="un" dir="ltr" placeholder="اسم المستخدم (أحرف إنجليزية وأرقام)" autocomplete="username" autocapitalize="off"><input id="pn" type="password" placeholder="كلمة المرور (6 أحرف على الأقل)" autocomplete="'+(r?'new-password':'current-password')+'">'+
 (r?'<input id="fn" placeholder="اسم الطالب بالكامل"><select id="gd"><option value="">النوع</option><option value="m">ذكر</option><option value="f">أنثى</option></select><label class="mu">تاريخ الميلاد</label><input id="bd" type="date"><input id="ph" type="tel" dir="ltr" placeholder="رقم هاتف الطالب (اختياري)"><input id="gp" type="tel" dir="ltr" placeholder="رقم هاتف ولي الأمر (إلزامي لمن هم دون 18 سنة)"><label class="mu">صورة الطالب (اختيارية، وإن لم تُرفع صورة فستُستخدم صورة افتراضية حسب النوع)</label><input id="pf" type="file" accept="image/*"><label class="mu"><input id="cs" type="checkbox" style="width:auto"> ولي الأمر موافق على استخدام الطالب للتطبيق وعلى سياسة الخصوصية</label>':'')+
 '<button class="b" onclick="cAuth()">'+(r?'إنشاء حساب':'تسجيل الدخول')+'</button><p class="c mu" style="cursor:pointer" onclick="S.reg=!S.reg;render()">'+(r?'لدي حساب؟ تسجيل الدخول':'طالب جديد؟ سجّل هنا')+'</p><div class="er"></div></div>'}
 async function cAuth(){const er=$('.er'),g=i=>($('#'+i)||{}).value||'',u=g('un').trim().toLowerCase(),p=g('pn');
@@ -393,7 +393,7 @@ function fin(ok){const q=S.q,w=q.w;rew(ok);q.res=ok?1:0;w.lv=Math.max(0,Math.min
 function pick(i){S.q.pk=i;fin(S.q.opts[i]===S.q.w.ar)}
 function ans(){const v=$('#ans').value.trim().toLowerCase();fin(v===S.q.w.en.toLowerCase())}
 /* views */
-function authV(){return '<img src="icons/icon-192.png" alt="خطيب" style="display:block;margin:20px auto 0;width:150px;height:150px;border-radius:32px"><p class="mu c">تعلّم الإنجليزية كلمةً بكلمة</p><div class="card"><input id="un" placeholder="الاسم" autocomplete="username"><input id="pn" type="password" inputmode="numeric" placeholder="رمز سري (4 أرقام أو أكثر)"><button class="b" onclick="auth()">'+(S.reg?'إنشاء حساب':'تسجيل الدخول')+'</button><p class="c mu" style="cursor:pointer" onclick="S.reg=!S.reg;render()">'+(S.reg?'لدي حساب؟ تسجيل الدخول':'طالب جديد؟ سجّل هنا')+'</p><div class="er"></div></div>'}
+function authV(){return '<img src="icons/icon-192.png" alt="سابقني" style="display:block;margin:20px auto 0;width:150px;height:150px;border-radius:32px"><p class="mu c">تعلّم الإنجليزية كلمةً بكلمة</p><div class="card"><input id="un" placeholder="الاسم" autocomplete="username"><input id="pn" type="password" inputmode="numeric" placeholder="رمز سري (4 أرقام أو أكثر)"><button class="b" onclick="auth()">'+(S.reg?'إنشاء حساب':'تسجيل الدخول')+'</button><p class="c mu" style="cursor:pointer" onclick="S.reg=!S.reg;render()">'+(S.reg?'لدي حساب؟ تسجيل الدخول':'طالب جديد؟ سجّل هنا')+'</p><div class="er"></div></div>'}
 function wordsV(){return (S.cf?'<div class="card"><b>هل تقصد «'+esc(S.cf.f)+'»؟</b><p class="mu">كتبتَ: '+esc(S.cf.en)+'</p><div class="row"><button class="b ok" onclick="cf(1)">نعم، استبدلها</button><button class="b2" onclick="cf(0)">لا، أبقِها كما هي</button></div></div>':'')+'<div class="card"><b>أضف كلمة جديدة</b><input id="en" dir="ltr" placeholder="الكلمة بالإنجليزية" oninput="hint()" autocapitalize="off" autocomplete="off"><div id="hint" class="mu"></div><input id="ar" placeholder="المعنى بالسيارة (اختياري للكلمات المعروفة)"><input id="ex" dir="ltr" placeholder="جملة مثال (اختياري)"><input id="xa" placeholder="ترجمة الجملة (اختياري)"><button class="b" onclick="add2()">إضافة ➕</button><button class="b2" onclick="pack()">أضف 10 كلمات مقترحة</button></div>'+
 (U.words.length?U.words.map(w=>'<div class="card w"><div><b dir="ltr">'+esc(w.en)+'</b> — '+esc(w.ar)+'<div class="mu en">'+esc(w.ex)+'</div><div class="mu">'+esc(w.xa)+'</div><div class="lv">'+'●'.repeat(w.lv)+'○'.repeat(5-w.lv)+'</div></div><div><button class="ic" onclick="sayId('+w.id+')">🔊</button><button class="ic" onclick="del('+w.id+')">🗑</button></div></div>').join(''):'<p class="mu c">مخزنك فارغ، ابدأ بإضافة أول كلمة</p>')}
 function pracV(){
@@ -614,7 +614,7 @@ h+='<div class="card"><b>🔔 الإشعارات</b>'+((p&&CF.vapid&&('PushManag
 if(p)h+='<div class="card"><b>👥 الخصوصية</b><button class="b2" onclick="goTab(\'f\')">الأصدقاء والمحظورون</button></div>';
 h+='<div class="card"><button class="b2" onclick="out()">🚪 تسجيل الخروج</button></div>';
 if(p)h+='<div class="card"><b style="color:var(--no)">⚠️ منطقة حساسة</b><button class="b2" style="color:var(--no)" onclick="setDel()">🗑️ حذف الحساب نهائيًا</button></div>';
-return h+'<p class="mu c">تطبيق خطيب · الإصدار 11</p>'}
+return h+'<p class="mu c">تطبيق سابقني · الإصدار 11</p>'}
 /* v16: posts (text / image / video) with likes, comments, shares */
 const P={feed:[],more:true,media:{},open:{},cm:{},cd:{},draft:'',file:null};
 Object.assign(NI,{post_like:'❤️',post_cmt:'💬',post_share:'🔁'});
@@ -882,7 +882,7 @@ h+='<div class="card"><b>🔔 الإشعارات</b>'+((p&&CF.vapid&&('PushManag
 if(p)h+='<div class="card"><b>👥 الأصدقاء</b><button class="b2" onclick="goTab(\'f\')">الأصدقاء والمحظورون</button></div>';
 h+='<div class="card"><button class="b2" onclick="out()">🚪 تسجيل الخروج</button></div>';
 if(p)h+='<div class="card"><b style="color:var(--no)">⚠️ منطقة حساسة</b><button class="b2" style="color:var(--no)" onclick="setDel()">🗑️ حذف الحساب نهائيًا</button></div>';
-return h+'<div class="card"><b>🏆 إنجازاتي</b><div><button class="b2" onclick="goTab(\'b\')">عرض الإنجازات والشارات</button></div></div><p class="mu c">تطبيق خطيب · الإصدار 11</p>'}
+return h+'<div class="card"><b>🏆 إنجازاتي</b><div><button class="b2" onclick="goTab(\'b\')">عرض الإنجازات والشارات</button></div></div><p class="mu c">تطبيق سابقني · الإصدار 11</p>'}
 async function setPriv(hOn,hSug){const r=await SB.rpc('set_privacy',{p_hide_online:!!hOn,p_hide_suggest:!!hSug});if(r.error){S.note='⚠️ '+esc(r.error.message);return render()}
 ST.p.hide_online=!!hOn;ST.p.hide_suggest=!!hSug;CH.pk='';pres();S.note='تم حفظ إعدادات الخصوصية ✅';render()}
 /* presence respects the hidden mode */
@@ -1029,12 +1029,12 @@ h+='<div class="card"><b>🔔 الإشعارات</b>'+((p&&CF.vapid&&('PushManag
 if(p)h+='<div class="card"><b>👥 الأصدقاء</b><button class="b2" onclick="goTab(\'f\')">الأصدقاء والمحظورون</button></div>';
 h+='<div class="card"><button class="b2" onclick="out()">🚪 تسجيل الخروج</button></div>';
 if(p)h+='<div class="card"><b style="color:var(--no)">⚠️ منطقة حساسة</b><button class="b2" style="color:var(--no)" onclick="setDel()">🗑️ حذف الحساب نهائيًا</button></div>';
-return h+'<div class="card"><button class="b2" onclick="polOpen()">📜 سياسة الخصوصية</button></div><p class="mu c">تطبيق خطيب · الإصدار 11</p>'}
+return h+'<div class="card"><button class="b2" onclick="polOpen()">📜 سياسة الخصوصية</button></div><p class="mu c">تطبيق سابقني · الإصدار 11</p>'}
 /* v28: publishing rule, admin publisher toggle, privacy policy */
 const isAdultMe=()=>{const p=ST.p;if(!p)return false;if(p.role==='admin'||p.can_publish)return true;if(!p.birth_date)return false;const d=new Date(p.birth_date);const lim=new Date();lim.setFullYear(lim.getFullYear()-18);return d<=lim};
 async function admPub(id,on){if(!confirm(on?'منح هذا الطالب صلاحية النشر؟':'سحب صلاحية النشر منه؟'))return;if(await adm('set_publisher',{id,on:!!on}))admLoad()}
 const POL=`<h3>سياسة الخصوصية وشروط الاستخدام</h3>
-<p><b>1. من نحن:</b> تطبيق خطيب لتعلّم اللغة الإنجليزية والمنافسة بين الطلاب. تُدار الخدمة بواسطة إدارة التطبيق.</p>
+<p><b>1. من نحن:</b> تطبيق سابقني لتعلّم اللغة الإنجليزية والمنافسة بين الطلاب. تُدار الخدمة بواسطة إدارة التطبيق.</p>
 <p><b>2. البيانات التي نجمعها:</b> اسم المستخدم، والاسم الكامل، والنوع، وتاريخ الميلاد، ورقم هاتف الطالب (اختياري)، ورقم هاتف ولي الأمر، والصورة الشخصية (اختيارية)، ونتائج التعلّم والتحديات، والرسائل والمنشورات التي ينشرها الطالب.</p>
 <p><b>3. موافقة ولي الأمر:</b> الطفل الذي يقل عمره عن 18 سنة لا يستخدم التطبيق إلا بموافقة ولي الأمر، ويُطلب رقم هاتفه للتواصل عند الحاجة فقط.</p>
 <p><b>4. حماية الأطفال والمراجعة:</b> تحتفظ الإدارة بحق مراجعة الألفاظ والرسائل والمنشورات والتعليقات والوسائط، وفلترتها حسب الأخلاق المجتمعية الإسلامية. أي ألفاظ أو محتوى مخالف يُمنع ويُحذف نهائيًا، ويُخطَر الطالب وولي الأمر بإنذار أول. إذا تكرر الخطأ يُقفل الحساب نهائيًا.</p>
@@ -1069,7 +1069,7 @@ async function sgLoad(){F.sgl=1;const [a,b]=await Promise.all([SB.rpc('friend_su
 const seen=new Set();const L=[].concat(a.data||[],b.data||[]).filter(u=>{if(seen.has(u.id)||hid.includes(u.id))return false;seen.add(u.id);return true});
 F.sg=L;avBatch(L.map(u=>[u.id,u.v]));fRender()}
 function guideOpen(){let o=document.getElementById('gdov');if(o)o.remove();o=document.createElement('div');o.id='gdov';o.style.cssText='position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.6);overflow:auto;padding:16px';
-o.innerHTML='<div class="card" style="max-width:600px;margin:12px auto;background:var(--cd);line-height:1.9"><h3>أهلًا بك في خطيب 👋</h3><p><b>1. أضف أصدقاءك:</b> من 💬 ← الأصدقاء ← اقتراحات الصداقة. الاقتراحات قريبة منك في السن أو الاسم. أرسل الطلب، وتظهر صورة صديقك بعد ما يوافق.</p><p><b>2. ابدأ تحدي:</b> من ⚔️ تحدي اختر صديقًا وابدأ المنافسة (7 أسئلة، 30 ثانية لكل سؤال).</p><p><b>3. المغامرة:</b> من 🗺️ مغامرة ابدأ المستوى، والنجاح بنسبة 70% يفتح المستوى التالي. وإذا أخطأت في كلمة تقدر تضيفها للمراجعة 📌.</p><p><b>4. كلماتك:</b> من ⚙️ الإعدادات ← كلماتي، تقدر تضيف كلمة وترجمتها وجملة عليها وترجمتها.</p><p><b>5. الإعدادات:</b> من صورتك في الأعلى: إنجازاتك، وخصوصيتك، وسياسة الخصوصية.</p><button class="b" id="gdbtn">فهمت، ابدأ</button></div>';
+o.innerHTML='<div class="card" style="max-width:600px;margin:12px auto;background:var(--cd);line-height:1.9"><h3>أهلًا بك في سابقني 👋</h3><p><b>1. أضف أصدقاءك:</b> من 💬 ← الأصدقاء ← اقتراحات الصداقة. الاقتراحات قريبة منك في السن أو الاسم. أرسل الطلب، وتظهر صورة صديقك بعد ما يوافق.</p><p><b>2. ابدأ تحدي:</b> من ⚔️ تحدي اختر صديقًا وابدأ المنافسة (7 أسئلة، 30 ثانية لكل سؤال).</p><p><b>3. المغامرة:</b> من 🗺️ مغامرة ابدأ المستوى، والنجاح بنسبة 70% يفتح المستوى التالي. وإذا أخطأت في كلمة تقدر تضيفها للمراجعة 📌.</p><p><b>4. كلماتك:</b> من ⚙️ الإعدادات ← كلماتي، تقدر تضيف كلمة وترجمتها وجملة عليها وترجمتها.</p><p><b>5. الإعدادات:</b> من صورتك في الأعلى: إنجازاتك، وخصوصيتك، وسياسة الخصوصية.</p><button class="b" id="gdbtn">فهمت، ابدأ</button></div>';
 o.querySelector('#gdbtn').onclick=()=>o.remove();o.onclick=e=>{if(e.target===o)o.remove()};document.body.appendChild(o)}
 async function nfGo(k,from){
  if(k==='welcome'){guideOpen();return}
@@ -1101,7 +1101,7 @@ function polLink(){const old=document.getElementById('pol');if(old)old.remove()}
 cInit();render();
 </script><script>
 if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(reg=>{
-const show=w=>{if(document.querySelector('.upd'))return;const b=document.createElement('div');b.className='upd';b.textContent='🔔 يتوفر تحديث جديد للتطبيق ';const k=document.createElement('button');k.textContent='تحديث الآن';k.onclick=()=>w.postMessage('SKIP');b.appendChild(k);document.body.appendChild(b)};
+const show=w=>{w.postMessage('SKIP');return;if(document.querySelector('.upd'))return;const b=document.createElement('div');b.className='upd';b.textContent='🔔 يتوفر تحديث جديد للتطبيق ';const k=document.createElement('button');k.textContent='تحديث الآن';k.onclick=()=>w.postMessage('SKIP');b.appendChild(k);document.body.appendChild(b)};
 if(reg.waiting&&navigator.serviceWorker.controller)show(reg.waiting);
 reg.addEventListener('updatefound',()=>{const w=reg.installing;w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)show(w)})});
 setInterval(()=>reg.update(),1800000);
@@ -1117,7 +1117,7 @@ function show(msg,btn,fn){hide();var b=document.createElement('div');b.id='ins';
 if(btn){var k=document.createElement('button');k.textContent=btn;k.onclick=fn;b.appendChild(k)}
 var x=document.createElement('button');x.className='x';x.textContent='✕';x.onclick=function(){ls('kh_ins',String(Date.now()+3*864e5));hide()};b.appendChild(x);document.body.appendChild(b)}
 if(inapp){setTimeout(function(){if(/Android/.test(ua))show('افتح الرابط في Chrome لتتمكن من تثبيت التطبيق','فتح في Chrome',function(){location.href='intent://'+location.host+location.pathname+location.search+'#Intent;scheme=https;package=com.android.chrome;end'});else show('افتح الرابط في Safari (اضغط ⋯ ثم فتح في Safari) لتتمكن من تثبيت التطبيق')},1200);return}
-window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;show('📲 ثبّت تطبيق خطيب على هاتفك','تثبيت',function(){dp.prompt();dp.userChoice.then(function(){dp=null;hide()})})});
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;show('📲 ثبّت تطبيق سابقني على هاتفك','تثبيت',function(){dp.prompt();dp.userChoice.then(function(){dp=null;hide()})})});
 window.addEventListener('appinstalled',hide);
 if(ios)setTimeout(function(){show('لتثبيت التطبيق: اضغط زر المشاركة ⬆️ ثم «إضافة إلى الشاشة الرئيسية»')},1500)})();
 </script><script src="kg1.js"></script><script src="kg2.js"></script></body></html>
